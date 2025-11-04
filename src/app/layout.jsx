@@ -1,0 +1,11 @@
+import './globals.css';
+
+export const metadata = {
+  title: 'Cartova - Build Powerful Digital Experiences',
+  description:
+    'Build powerful digital experiences with modern tools and clean design principles. A modern landing page for your business.',
+};
+
+export default function RootLayout({ children }) {
+  return children;
+}
