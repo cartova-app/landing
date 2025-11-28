@@ -1,6 +1,13 @@
 import { Header } from '@/components/Header';
 import { Hero } from '@/components/Hero';
 import { FeatureCard } from '@/components/FeatureCard';
+import { cn } from "@/lib/utils";
+import { useTranslations } from 'next-intl';
+import FeatuersSection from '@/components/FeatuersSection';
+import FeaturesDetails from '@/components/FeaturesDetails';
+import PricingPlans from '@/components/PricingPlans';
+import PromoBanner from '@/components/PromoBanner';
+import Footer from '@/components/Footer';
 import {
   Carousel,
   CarouselContent,
@@ -14,8 +21,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { cn } from "@/lib/utils";
-import { useTranslations } from 'next-intl';
+
 
 export default function Home() {
   const t = useTranslations('features');
@@ -67,6 +73,10 @@ export default function Home() {
     <div className='min-h-screen bg-linear-to-b from-white to-gray-50 dark:from-gray-900 dark:to-gray-950 text-gray-800 dark:text-gray-100 transition-colors duration-300'>
       <Header />
       <Hero />
+      <FeatuersSection />
+      <FeaturesDetails />
+      <PricingPlans />
+      <PromoBanner />
 
       <section className='container mx-auto px-6 py-16'>
         <h2 className='text-3xl md:text-4xl font-bold text-center mb-12 text-gray-900 dark:text-white'>
@@ -122,6 +132,8 @@ export default function Home() {
           </Accordion>
         </div>
       </section>
+
+      <Footer />
     </div>
   );
 }
