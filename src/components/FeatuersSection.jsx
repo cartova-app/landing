@@ -1,128 +1,107 @@
 "use client";
 
 import { Card, CardContent } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 import { Lock, Database, Home, Wallet } from "lucide-react";
 
 export default function FeaturesSection() {
   return (
-    <section className="grid grid-cols-1 md:grid-cols-2 gap-6 p-10">
+    <section className="bg-white px-6 md:px-16">
 
-      {/* Feature 1 */}
-      <Card
-        className={`rounded-2xl border-0 bg-gradient-to-br from-green-200 to-green-300
-          transition-all duration-300 ease-out
-          hover:shadow-xl hover:scale-[1.03] hover:-translate-y-1
-          cursor-pointer group
-        `}
-        style={{ width: "100%" }}
-      >
-        <CardContent className="flex flex-col items-center text-center p-10 space-y-4">
-          <div
-            className={`flex items-center justify-center w-16 h-16 rounded-full shadow 
-            transition-all duration-300 ease-out bg-green-300/70
-            group-hover:scale-110 group-hover:shadow-lg
-            `}
-          >
-            <span
-              className="transition-transform duration-300 ease-out
-              group-hover:-translate-y-1"
-            >
-              <Lock className="w-10 h-10" />
-            </span>
-          </div>
-          <p className="text-lg font-medium text-gray-800">
-            Create your online store instantly—no technical skills needed
-          </p>
-        </CardContent>
-      </Card>
+      {/* GRID SYSTEM */}
+      <div className="
+        grid
+        grid-cols-1
+        sm:grid-cols-2
+        lg:grid-cols-3
+        xl:grid-cols-12
+        gap-8
+        place-items-stretch
+        py-16
+      ">
+        <FeatureCard
+          icon={<Lock className="w-10 h-10" />}
+          text="Create your online store instantly—no technical skills needed"
+          bg="from-green-200 to-green-300"
+          iconBg="bg-green-300/80"
+          className='col-span-4 sm:col-span-2 lg:col-span-3 xl:col-span-5'
+        />
 
-      {/* Feature 2 */}
-      <Card
-        className={`rounded-2xl border-0 bg-gray-100
-          transition-all duration-300 ease-out
-          hover:shadow-xl hover:scale-[1.03] hover:-translate-y-1
-          cursor-pointer group
-        `}
-        style={{ width: "100%" }}
-      >
-        <CardContent className="flex flex-col items-center text-center p-10 space-y-4">
-          <div
-            className={`flex items-center justify-center w-16 h-16 rounded-full shadow 
-            transition-all duration-300 ease-out bg-purple-200/80
-            group-hover:scale-110 group-hover:shadow-lg
-            `}
-          >
-            <span
-              className="transition-transform duration-300 ease-out
-              group-hover:-translate-y-1"
-            >
-              <Wallet className="w-10 h-10" />
-            </span>
-          </div>
-          <p className="text-lg font-medium text-gray-800">
-            Manage products, orders, payments, and shipping from one smart dashboard
-          </p>
-        </CardContent>
-      </Card>
+        <FeatureCard
+          icon={<Wallet className="w-10 h-10" />}
+          text="Manage products, orders, payments, and shipping from one smart dashboard"
+          bg="from-purple-100 to-purple-200"
+          iconBg="bg-purple-300/80"
+          className='col-span-8 sm:col-span-2 lg:col-span-3 xl:col-span-7'
 
-      {/* Feature 3 */}
-      <Card
-        className={`rounded-2xl border-0 bg-gray-100
-          transition-all duration-300 ease-out
-          hover:shadow-xl hover:scale-[1.03] hover:-translate-y-1
-          cursor-pointer group
-        `}
-        style={{ width: "100%" }}
-      >
-        <CardContent className="flex flex-col items-center text-center p-10 space-y-4">
-          <div
-            className={`flex items-center justify-center w-16 h-16 rounded-full shadow 
-            transition-all duration-300 ease-out bg-purple-200/80
-            group-hover:scale-110 group-hover:shadow-lg
-            `}
-          >
-            <span
-              className="transition-transform duration-300 ease-out
-              group-hover:-translate-y-1"
-            >
-              <Database className="w-10 h-10" />
-            </span>
-          </div>
-          <p className="text-lg font-medium text-gray-800">
-            Developers build faster with modular backend services and clean APIs
-          </p>
-        </CardContent>
-      </Card>
+        />
 
-      {/* Feature 4 */}
-      <Card
-        className={`rounded-2xl border-0 bg-yellow-100
-          transition-all duration-300 ease-out
-          hover:shadow-xl hover:scale-[1.03] hover:-translate-y-1
-          cursor-pointer group
-        `}
-        style={{ width: "100%" }}
-      >
-        <CardContent className="flex flex-col items-center text-center p-10 space-y-4">
-          <div
-            className={`flex items-center justify-center w-16 h-16 rounded-full shadow 
-            transition-all duration-300 ease-out bg-yellow-200/80
-            group-hover:scale-110 group-hover:shadow-lg
-            `}
-          >
-            <span
-              className="transition-transform duration-300 ease-out
-              group-hover:-translate-y-1"
-            >
-              <Home className="w-10 h-10" />
-            </span>
-          </div>
-          <p className="text-lg font-medium text-gray-800">
-            A unified platform designed for seamless scaling and digital growth
-          </p>
-        </CardContent>
-      </Card>
+        <FeatureCard
+          icon={<Database className="w-10 h-10" />}
+          text="Developers build faster with modular backend services and clean APIs"
+          bg="from-indigo-100 to-indigo-200"
+          iconBg="bg-indigo-300/80"
+          className='col-span-8 sm:col-span-2 lg:col-span-3 xl:col-span-7'
+
+        />
+
+        <FeatureCard
+          icon={<Home className="w-10 h-10" />}
+          text="A unified platform designed for seamless scaling and digital growth"
+          bg="from-yellow-200 to-yellow-300"
+          iconBg="bg-yellow-300/80"
+          className='col-span-4 sm:col-span-2 lg:col-span-3 xl:col-span-5'
+
+        />
+      </div>
 
     </section>
+  );
+}
+
+/* ------------------ Reusable Card ------------------ */
+
+function FeatureCard({ icon, text, bg, iconBg, className }) {
+  return (
+    <Card
+      className={cn(
+        `
+        h-full
+        rounded-3xl border border-gray-200/40
+        bg-gradient-to-br ${bg}
+        shadow-md
+
+        transition-all duration-300
+        hover:shadow-2xl hover:scale-[1.04] hover:-translate-y-2
+        cursor-pointer group
+      `,
+        className
+      )}
+    >
+      <CardContent className="flex flex-col items-center text-center p-10 space-y-6">
+
+        {/* Icon */}
+        <div
+          className={`
+            flex items-center justify-center
+            w-20 h-20
+            rounded-3xl shadow-lg ${iconBg}
+            backdrop-blur-md
+            transition-all duration-300
+            group-hover:scale-110 group-hover:shadow-xl
+          `}
+        >
+          <span className="transition-transform duration-300 group-hover:-translate-y-1">
+            {icon}
+          </span>
+        </div>
+
+        {/* Text */}
+        <p className="text-lg font-semibold text-gray-800 leading-relaxed">
+          {text}
+        </p>
+
+      </CardContent>
+    </Card>
   );
 }

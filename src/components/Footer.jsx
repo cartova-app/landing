@@ -1,109 +1,83 @@
 import { Facebook, Instagram, Linkedin, X } from "lucide-react";
-import { FaShoppingCart } from "react-icons/fa"; // ← NEW ICON IMPORT
+import { FaShoppingCart } from "react-icons/fa";
 
 export default function Footer() {
   return (
     <footer className="w-full border-t bg-white mt-20 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
       <div className="max-w-7xl mx-auto px-6 py-16">
-        <div className="flex flex-col items-center gap-10">
+        <div className="flex flex-col items-center gap-12">
 
           {/* Logo */}
-          <div className="text-3xl font-black tracking-wide select-none flex items-center gap-2">
-            <FaShoppingCart className="text-black-500 animate-spin-slow" /> 
+          <div className="text-3xl font-black tracking-wide select-none flex items-center gap-3">
+            <FaShoppingCart className="text-black-500 animate-spin-slow" />
             CARTOVA
           </div>
 
-          {/* Links Sections */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-12 text-sm">
-            {/* Product */}
-            <div>
-              <h3 className="font-semibold mb-3">Product</h3>
-              <ul className="space-y-2">
-                {["Websites", "Online stores", "Features", "Themes", "Pricing", "App Center"].map((item) => (
-                  <li
-                    key={item}
-                    className="duration-200 hover:translate-x-1 hover:text-black text-gray-600 cursor-pointer"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Resources */}
-            <div>
-              <h3 className="font-semibold mb-3">Resources</h3>
-              <ul className="space-y-2">
-                {["Blogs", "Success Stories", "Developer Docs", "Affiliates"].map((item) => (
-                  <li
-                    key={item}
-                    className="duration-200 hover:translate-x-1 hover:text-black text-gray-600 cursor-pointer"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Support */}
-            <div>
-              <h3 className="font-semibold mb-3">Support</h3>
-              <ul className="space-y-2">
-                {["Support Center", "Community"].map((item) => (
-                  <li
-                    key={item}
-                    className="duration-200 hover:translate-x-1 hover:text-black text-gray-600 cursor-pointer"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Company */}
-            <div>
-              <h3 className="font-semibold mb-3">Company</h3>
-              <ul className="space-y-2">
-                {["About", "Careers", "Press", "Contact", "Terms", "Privacy Policy"].map((item) => (
-                  <li
-                    key={item}
-                    className="duration-200 hover:translate-x-1 hover:text-black text-gray-600 cursor-pointer"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
+          {/* Links Grid */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 w-full max-w-4xl">
+            {[
+              {
+                title: "Product",
+                links: ["Websites", "Online stores", "Features", "Themes", "Pricing", "App Center"]
+              },
+              {
+                title: "Resources",
+                links: ["Blogs", "Success Stories", "Developer Docs", "Affiliates"]
+              },
+              {
+                title: "Support",
+                links: ["Support Center", "Community"]
+              },
+              {
+                title: "Company",
+                links: ["About", "Careers", "Press", "Contact", "Terms", "Privacy Policy"]
+              }
+            ].map((section) => (
+              <div key={section.title}>
+                <h3 className="font-semibold mb-4 text-gray-900">{section.title}</h3>
+                <ul className="space-y-3">
+                  {section.links.map((item) => (
+                    <li
+                      key={item}
+                      className="text-gray-600 hover:text-black cursor-pointer transition-colors duration-200"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
 
-          <div className="w-full border-t pt-8" />
+          {/* Divider */}
+          <div className="w-full border-t border-gray-200" />
 
-          {/* Bottom Area */}
-          <div className="flex flex-col md:flex-row w-full md:justify-between items-center gap-6">
-            
+          {/* Bottom Section */}
+          <div className="grid grid-cols-1 md:grid-cols-3 w-full items-center gap-6">
+
             {/* Copyright */}
-            <p className="text-xs text-gray-500">&copy;copyright 2025</p>
+            <p className="text-sm text-gray-500 text-center md:text-left">&copy; Copyright 2025 Cartova</p>
 
             {/* Social Icons */}
-            <div className="flex gap-4">
+            <div className="flex justify-center gap-3">
               {[
-                { icon: <Facebook size={16} />, label: "Facebook" },
-                { icon: <Instagram size={16} />, label: "Instagram" },
-                { icon: <X size={16} />, label: "Twitter" },
-                { icon: <Linkedin size={16} />, label: "LinkedIn" },
+                { icon: <Facebook size={18} />, label: "Facebook" },
+                { icon: <Instagram size={18} />, label: "Instagram" },
+                { icon: <X size={18} />, label: "Twitter" },
+                { icon: <Linkedin size={18} />, label: "LinkedIn" },
               ].map((item, i) => (
                 <button
                   key={i}
                   aria-label={item.label}
-                  className="p-2 rounded-md shadow hover:shadow-md transition-all duration-300 hover:bg-gray-50"
+                  className="p-2 rounded-lg border border-gray-200 hover:border-gray-300 hover:bg-gray-50 transition-all duration-200"
                 >
                   {item.icon}
                 </button>
               ))}
             </div>
 
-            {/* Language Dropdown Mock */}
-            <div className="text-sm text-gray-600 cursor-pointer hover:text-black transition">
+            {/* Language Selector */}
+            <div className="text-sm text-gray-600 hover:text-black transition-colors cursor-pointer text-center md:text-right">
               English ▲
             </div>
           </div>

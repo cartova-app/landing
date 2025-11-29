@@ -27,15 +27,15 @@ export default function PricingPlans() {
   ];
 
   return (
-    <section className="w-full py-20 flex flex-col items-center gap-6">
-      <h2 className="text-4xl font-bold text-center">
+    <section className="w-full bg-white flex flex-col items-center">
+      <h2 className="text-4xl font-bold text-center pt-16 pb-4">
         Are you ready to deliver your products over the world ?
       </h2>
-      <p className="text-lg text-gray-600 text-center">
+      <p className="text-lg text-gray-600 text-center pb-10">
         Choose your favorite plan
       </p>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-10 max-w-6xl w-full px-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl w-full px-4 pb-16">
         {plans.map((plan, i) => (
           <motion.div
             key={i}
@@ -46,11 +46,10 @@ export default function PricingPlans() {
           >
             <Card
               className={`rounded-3xl shadow-md hover:shadow-xl transition-all duration-300 
-              ${
-                plan.highlight
+              ${plan.highlight
                   ? "bg-purple-100 scale-[1.03]"
                   : "bg-white hover:scale-[1.02]"
-              }`}
+                }`}
             >
               <CardContent className="p-8 flex flex-col items-center gap-6">
                 <h3 className="text-2xl font-semibold">{plan.name}</h3>

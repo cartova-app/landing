@@ -6,19 +6,19 @@ import { ArrowRight } from "lucide-react";
 
 const PromoBanner = () => {
   return (
-    <section className="relative w-full py-20 px-6">
+    <section className="relative w-full px-6 py-16">
       <div
         className="
-          relative 
-          rounded-3xl 
-          p-14 
-          bg-gradient-to-r from-purple-600 to-purple-500 
-          text-center 
+          relative
+          rounded-3xl
+          p-14
+          bg-gradient-to-r from-purple-600 to-purple-500
+          text-center
           overflow-hidden
-        
+
           shadow-[0_10px_30px_rgba(0,0,0,0.15)]
-          transition-all 
-          duration-500 
+          transition-all
+          duration-500
           hover:shadow-[0_20px_40px_rgba(0,0,0,0.25)]
           hover:scale-[1.01]
         "

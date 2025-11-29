@@ -44,12 +44,12 @@ export default function FeaturesDetails() {
   ];
 
   return (
-    <section className="w-full py-20 flex flex-col items-center gap-12">
-      <h2 className="text-4xl font-bold text-center">
+    <section className="bg-white w-full flex flex-col items-center">
+      <h2 className="text-4xl font-bold text-center pt-16 pb-12">
         Get Everything you need for your online store
       </h2>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-6xl w-full px-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-6xl w-full px-4 pb-16">
         {features.map((f, i) => (
           <motion.div
             key={i}
