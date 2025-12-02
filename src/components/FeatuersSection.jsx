@@ -6,10 +6,11 @@ import { Lock, Database, Home, Wallet } from "lucide-react";
 
 export default function FeaturesSection() {
   return (
-    <section className="bg-white px-6 md:px-16">
+    <section className=" bg-white px-6 md:px-16">
 
       {/* GRID SYSTEM */}
       <div className="
+        container mx-auto
         grid
         grid-cols-1
         sm:grid-cols-2

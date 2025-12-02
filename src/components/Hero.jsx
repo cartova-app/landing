@@ -11,7 +11,7 @@ export default function HeroSection() {
           {/* Left Content */}
           <div className="space-y-8 z-20 col-span-2">
             <div className="space-y-4">
-              <h3 className="text-[40px] leading-[48px] font-bold text-gray-800">
+              <h3 className="text-[40px] leading-12 font-bold text-gray-800">
                 Custom E-commerce, zero Headaches:
                 Build Your Fully Flexible Store in Under 60 Minutes.
               </h3>
@@ -41,7 +41,7 @@ export default function HeroSection() {
           {/* Right Side - Image positioned to touch right edge */}
           <div className="relative z-20 flex justify-end">
             <div className="relative lg:mr-[-120px] xl:mr-[-180px]">
-              <div className="relative w-[520px] h-[520px] rounded-full overflow-hidden bg-gradient-to-br from-white/90 to-gray-100/80 backdrop-blur-sm flex items-center justify-center shadow-2xl shadow-white/50">
+              <div className="relative w-[520px] h-[520px] rounded-full overflow-hidden bg-white backdrop-blur-sm grid place-content-center">
                 <Image
                   src="/HeroMockup.png"
                   alt="Hero Image"
