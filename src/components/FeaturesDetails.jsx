@@ -63,19 +63,33 @@ export default function FeaturesDetails() {
               className="rounded-2xl shadow-md hover:shadow-xl transition-shadow ease-out duration-300 border-none h-full min-h-[520px] flex flex-col"
             >
               <CardContent className="p-6 flex flex-col items-center gap-6 flex-1">
-                <motion.div
-                  whileHover={{ scale: 1.03 }}
-                  className={`w-full rounded-xl p-4 ${f.bg}`}
-                >
-                  <img
-                    src={f.image}
-                    alt={f.title}
-                    className="rounded-xl w-full object-cover h-[260px]"
-                  />
-                </motion.div>
+
+                {/* UPDATED GREEN BACKGROUND SHAPE */}
+ <div className="relative w-full flex flex-col items-center">
+  
+  {/* BLOB BACKGROUND */}
+  <div
+    className={`absolute top-0 w-full h-[200px] ${f.bg}
+    rounded-[0px] rounded-tl-[100px] rounded-br-[100px]`}
+  />
+
+  {/* TITLE ON TOP OF THE BLOB */}
+  <h3 className="relative z-20 text-2xl font-semibold text-center mt-6">
+    {f.title}
+  </h3>
+
+  {/* IMAGE FLOATING BELOW TITLE */}
+  <img
+    src={f.image}
+    alt={f.title}
+    className="relative z-10 mt-6 w-[85%] rounded-2xl shadow-md"
+  />
+</div>
+
+
 
                 <h3 className="text-2xl font-semibold text-center">
-                  {f.title}
+                  {/* {f.title} */}
                 </h3>
 
                 <ul className="w-full flex flex-col gap-3">

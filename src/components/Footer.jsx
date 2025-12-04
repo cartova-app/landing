@@ -1,5 +1,7 @@
 import { Facebook, Instagram, Linkedin, X } from "lucide-react";
 import { FaShoppingCart } from "react-icons/fa";
+import Link from "next/link";
+import Image from "next/image";
 
 export default function Footer() {
   return (
@@ -8,10 +10,17 @@ export default function Footer() {
         <div className="flex flex-col items-center gap-12">
 
           {/* Logo */}
-          <div className="text-3xl font-black tracking-wide select-none flex items-center gap-3">
-            <FaShoppingCart className="text-black-500 animate-spin-slow" />
-            CARTOVA
-          </div>
+        <Link href="/" className="flex items-center gap-2">
+                    <div className="relative w-[11.6rem] h-12">
+                        <Image
+                            src="/logo.png"
+                            alt="Sahem Financial"
+                            fill
+                            className="object-contain"
+                            priority
+                        />
+                    </div>
+                </Link>
 
           {/* Links Grid */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 w-full max-w-4xl">
