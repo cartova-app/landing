@@ -45,7 +45,9 @@ export default function FeaturesDetails() {
 
   return (
     <section className="bg-white w-full flex flex-col items-center">
-      <h2 className="text-4xl font-bold text-center pt-16 pb-12">
+      
+      {/* MAIN TITLE WITH ANTON FONT */}
+      <h2 className="text-4xl font-anton text-center pt-16 pb-12">
         Get Everything you need for your online store
       </h2>
 
@@ -64,33 +66,27 @@ export default function FeaturesDetails() {
             >
               <CardContent className="p-6 flex flex-col items-center gap-6 flex-1">
 
-                {/* UPDATED GREEN BACKGROUND SHAPE */}
- <div className="relative w-full flex flex-col items-center">
-  
-  {/* BLOB BACKGROUND */}
-  <div
-    className={`absolute top-0 w-full h-[200px] ${f.bg}
-    rounded-[0px] rounded-tl-[100px] rounded-br-[100px]`}
-  />
+                {/* GREEN BACKGROUND BLOB + TITLE ON TOP */}
+                <div className="relative w-full flex flex-col items-center">
 
-  {/* TITLE ON TOP OF THE BLOB */}
-  <h3 className="relative z-20 text-2xl font-semibold text-center mt-6">
-    {f.title}
-  </h3>
+                  {/* BLOB SHAPE */}
+                  <div
+                    className={`absolute top-0 w-full h-[200px] ${f.bg}
+                    rounded-[0px] rounded-tl-[100px] rounded-br-[100px]`}
+                  />
 
-  {/* IMAGE FLOATING BELOW TITLE */}
-  <img
-    src={f.image}
-    alt={f.title}
-    className="relative z-10 mt-6 w-[85%] rounded-2xl shadow-md"
-  />
-</div>
+                  {/* TITLE USING ANTON FONT */}
+                  <h3 className="relative z-20 text-2xl text-gray-500 font-anton text-center mt-6">
+                    {f.title}
+                  </h3>
 
-
-
-                <h3 className="text-2xl font-semibold text-center">
-                  {/* {f.title} */}
-                </h3>
+                  {/* IMAGE */}
+                  <img
+                    src={f.image}
+                    alt={f.title}
+                    className="relative z-10 mt-6 w-[85%] rounded-2xl shadow-md"
+                  />
+                </div>
 
                 <ul className="w-full flex flex-col gap-3">
                   {f.items.map((item, idx) => (
@@ -103,6 +99,7 @@ export default function FeaturesDetails() {
                     </li>
                   ))}
                 </ul>
+
               </CardContent>
             </Card>
           </motion.div>

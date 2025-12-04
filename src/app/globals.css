@@ -1,6 +1,14 @@
+/* MUST be the very first line */
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+
 @import "tailwindcss";
 @import "tw-animate-css";
 @config "../../tailwind.config.js";
+
+/* Custom Font Class */
+.font-anton {
+  font-family: 'Anton', sans-serif;
+}
 
 @custom-variant dark (&:is(.dark *));
 

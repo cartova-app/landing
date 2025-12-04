@@ -28,7 +28,7 @@ export default function PricingPlans() {
 
   return (
     <section className="w-full bg-white flex flex-col items-center">
-      <h2 className="text-4xl font-bold text-center pt-16 pb-4">
+      <h2 className="text-4xl  text-center font-anton pt-16 pb-4">
         Are you ready to deliver your products over the world ?
       </h2>
       <p className="text-lg text-gray-600 text-center pb-10">
