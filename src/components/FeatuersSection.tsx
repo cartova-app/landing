@@ -60,9 +60,15 @@ export default function FeaturesSection() {
   );
 }
 
-/* ------------------ Reusable Card ------------------ */
+interface FeatureCardProps {
+  icon: React.ReactNode;
+  text: string;
+  bg: string;
+  iconBg: string;
+  className?: string;
+}
 
-function FeatureCard({ icon, text, bg, iconBg, className }) {
+function FeatureCard({ icon, text, bg, iconBg, className }: FeatureCardProps) {
   return (
     <Card
       className={cn(

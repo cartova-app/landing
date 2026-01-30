@@ -18,7 +18,10 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export default async function LocaleLayout({ children, params }) {
+export default async function LocaleLayout({ children, params }: {
+  children: React.ReactNode;
+  params: Promise<{ locale: 'ar' | 'en' }>;
+}) {
   const { locale } = await params;
 
   // Ensure that the incoming `locale` is valid
