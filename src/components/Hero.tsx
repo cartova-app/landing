@@ -1,5 +1,5 @@
 import { Button } from "./ui/button";
-import { ArrowRight } from "lucide-react";
+import { LuArrowRight } from "react-icons/lu";
 import Image from "next/image";
 
 export default function HeroSection() {
@@ -25,7 +25,7 @@ export default function HeroSection() {
             <div className="pt-4">
               <Button variant="primary">
                 Create your own store
-                <ArrowRight className="w-4 h-4 ml-2" />
+                <LuArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </div>
 

@@ -3,7 +3,7 @@
 import { usePathname, useRouter } from '@/i18n/routing';
 import { useLocale } from 'next-intl';
 import { Button } from '@/components/ui/button';
-import { Globe } from 'lucide-react';
+import { LuGlobe } from 'react-icons/lu';
 
 export function LanguageSwitcher() {
   const locale = useLocale();
@@ -23,7 +23,7 @@ export function LanguageSwitcher() {
       className='flex items-center gap-2'
       aria-label='Toggle language'
     >
-      <Globe className='w-4 h-4' />
+      <LuGlobe className='w-4 h-4' />
       <span className='text-sm font-medium'>{locale === 'en' ? 'AR' : 'EN'}</span>
     </Button>
   );

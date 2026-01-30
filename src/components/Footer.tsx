@@ -1,7 +1,7 @@
-import { Facebook, Instagram, Linkedin, X } from "lucide-react";
-import { FaShoppingCart } from "react-icons/fa";
 import Link from "next/link";
 import Image from "next/image";
+import { FaFacebook, FaInstagram, FaLinkedin } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 
 export default function Footer() {
   return (
@@ -70,10 +70,10 @@ export default function Footer() {
             {/* Social Icons */}
             <div className="flex justify-center gap-3">
               {[
-                { icon: <Facebook size={18} />, label: "Facebook" },
-                { icon: <Instagram size={18} />, label: "Instagram" },
-                { icon: <X size={18} />, label: "Twitter" },
-                { icon: <Linkedin size={18} />, label: "LinkedIn" },
+                { icon: <FaFacebook size={18} />, label: "Facebook" },
+                { icon: <FaInstagram size={18} />, label: "Instagram" },
+                { icon: <FaXTwitter size={18} />, label: "Twitter" },
+                { icon: <FaLinkedin size={18} />, label: "LinkedIn" },
               ].map((item, i) => (
                 <button
                   key={i}

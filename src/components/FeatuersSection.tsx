@@ -2,7 +2,8 @@
 
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import { Lock, Database, Home, Wallet } from "lucide-react";
+import { BiHome } from "react-icons/bi";
+import { LuDatabase, LuLock, LuWallet } from "react-icons/lu";
 
 export default function FeaturesSection() {
   return (
@@ -21,7 +22,7 @@ export default function FeaturesSection() {
         py-16
       ">
         <FeatureCard
-          icon={<Lock className="w-10 h-10" />}
+          icon={<LuLock className="w-10 h-10" />}
           text="Create your online store instantly—no technical skills needed"
           bg="from-green-200 to-green-300"
           iconBg="bg-green-300/80"
@@ -29,7 +30,7 @@ export default function FeaturesSection() {
         />
 
         <FeatureCard
-          icon={<Wallet className="w-10 h-10" />}
+          icon={<LuWallet className="w-10 h-10" />}
           text="Manage products, orders, payments, and shipping from one smart dashboard"
           bg="from-purple-100 to-purple-200"
           iconBg="bg-purple-300/80"
@@ -38,7 +39,7 @@ export default function FeaturesSection() {
         />
 
         <FeatureCard
-          icon={<Database className="w-10 h-10" />}
+          icon={<LuDatabase className="w-10 h-10" />}
           text="Developers build faster with modular backend services and clean APIs"
           bg="from-indigo-100 to-indigo-200"
           iconBg="bg-indigo-300/80"
@@ -47,7 +48,7 @@ export default function FeaturesSection() {
         />
 
         <FeatureCard
-          icon={<Home className="w-10 h-10" />}
+          icon={<BiHome className="w-10 h-10" />}
           text="A unified platform designed for seamless scaling and digital growth"
           bg="from-yellow-200 to-yellow-300"
           iconBg="bg-yellow-300/80"

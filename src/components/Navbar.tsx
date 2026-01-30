@@ -3,10 +3,9 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useMemo } from "react";
-import { Menu, X } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { useTranslations } from "next-intl";
-import { ArrowRight } from 'lucide-react';
+import { LuMenu, LuX } from "react-icons/lu";
 
 // ---------------- Navbar ----------------
 function Navbar() {
@@ -19,7 +18,7 @@ function Navbar() {
             { name: "Pricing", href: "/faq" },
             { name: "About Us", href: "/contact" },
         ],
-        [t]
+        []
     );
 
     return (
@@ -76,7 +75,7 @@ function Navbar() {
                     onClick={() => setIsOpen(!isOpen)}
                     aria-label="Toggle menu"
                 >
-                    {isOpen ? <X size={24} /> : <Menu size={24} />}
+                    {isOpen ? <LuX size={24} /> : <LuMenu size={24} />}
                 </button>
             </div>
 

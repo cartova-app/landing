@@ -2,7 +2,7 @@
 
 import { Card, CardContent } from "@/components/ui/card";
 import { motion } from "framer-motion";
-import { Check, ArrowRight } from "lucide-react";
+import { LuArrowRight, LuCheck } from "react-icons/lu";
 
 export default function PricingPlans() {
   const plans = [
@@ -63,7 +63,7 @@ export default function PricingPlans() {
                       key={idx}
                       className="flex items-center gap-2 text-gray-700"
                     >
-                      <Check className="w-5 h-5 text-purple-500" />
+                      <LuCheck className="w-5 h-5 text-purple-500" />
                       <span>{feature}</span>
                     </li>
                   ))}
@@ -72,7 +72,7 @@ export default function PricingPlans() {
                 <button
                   className="mt-6 text-black font-medium hover:opacity-70 flex items-center gap-2"
                 >
-                  Choose Plan <ArrowRight className="w-4 h-4" />
+                  Choose Plan <LuArrowRight className="w-4 h-4" />
                 </button>
               </CardContent>
             </Card>

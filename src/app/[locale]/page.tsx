@@ -8,7 +8,6 @@ import FeaturesDetails from '@/components/FeaturesDetails';
 import PricingPlans from '@/components/PricingPlans';
 import PromoBanner from '@/components/PromoBanner';
 import Footer from '@/components/Footer';
-import { ArrowRight } from 'lucide-react';
 import {
   Carousel,
   CarouselContent,
@@ -23,6 +22,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import PaymentsSection from '@/components/PaymentsSection';
+import { LuArrowRight } from 'react-icons/lu';
 
 
 export default function Home() {
@@ -170,7 +170,7 @@ export default function Home() {
               className="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-semibold transition-colors group"
             >
               Get in touch with our team
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <LuArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </a>
           </div>
         </div>

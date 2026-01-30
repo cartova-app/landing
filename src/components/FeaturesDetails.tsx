@@ -1,16 +1,16 @@
 "use client";
 
-import React from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
+import Image from "next/image";
 
 export default function FeaturesDetails() {
   const features = [
     {
       title: "Create your store",
       image:
-        "https://www.themeignite.com/cdn/shop/files/IgnitePremiumHomeDecorThemeProductImage.png?v=1688475195",
+        "/features/1.webp",
       bg: "bg-green-200",
       items: [
         "Free Responsive Themes",
@@ -22,7 +22,7 @@ export default function FeaturesDetails() {
     {
       title: "Sell Your Product",
       image:
-        "https://media.licdn.com/dms/image/v2/D4D22AQE9C4T-tK-I0A/feedshare-shrink_800/B4DZUiepKyHIAg-/0/1740040214654?e=2147483647&v=beta&t=P1diw4aUsJY3WBa3SY_VYT832wGatl0V29Nd9p9VIVw",
+        "/features/2.jpeg",
       bg: "bg-green-200",
       items: [
         "Paypal + Stripe Payment Processing",
@@ -33,7 +33,7 @@ export default function FeaturesDetails() {
     {
       title: "Grow your Business",
       image:
-        "https://i.pinimg.com/474x/fb/0b/52/fb0b52ceb841d168c9ae4554f0729736.jpg",
+        "/features/3.jpg",
       bg: "bg-green-200",
       items: [
         "Simple Social Management",
@@ -81,10 +81,12 @@ export default function FeaturesDetails() {
                   </h3>
 
                   {/* IMAGE */}
-                  <img
+                  <Image
                     src={f.image}
                     alt={f.title}
-                    className="relative z-10 mt-6 w-[85%] rounded-2xl shadow-md"
+                    width={400}
+                    height={300}
+                    className="relative z-10 mt-6 w-[85%] h-auto rounded-2xl shadow-md"
                   />
                 </div>
 
