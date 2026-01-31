@@ -35,7 +35,7 @@ export default function PricingPlans() {
         Choose your favorite plan
       </p>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl w-full px-4 pb-16">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl w-full px-4 sm:px-6 lg:px-8 pb-16">
         {plans.map((plan, i) => (
           <motion.div
             key={i}

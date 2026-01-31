@@ -6,7 +6,7 @@ import Image from "next/image";
 export default function Footer() {
   return (
     <footer className="w-full border-t bg-white mt-20 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
-      <div className="max-w-7xl mx-auto px-6 py-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="flex flex-col items-center gap-12">
 
           {/* Logo */}

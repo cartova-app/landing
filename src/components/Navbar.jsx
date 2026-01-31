@@ -23,7 +23,7 @@ function Navbar() {
     );
 
     return (
-        <header className="sticky top-4 z-50 bg-transparent">
+        <header className="sticky top-4 z-50 bg-transparent px-4 sm:px-6 lg:px-8">
             <div className="container mx-auto bg-white rounded-xl flex items-center justify-between py-4 px-6 shadow">
                 {/* Logo */}
                 <Link href="/" className="flex items-center gap-2">

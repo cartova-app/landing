@@ -9,7 +9,7 @@ import FinanceIcon from "../../public/icons/FinanceIcon";
 
 export default function FeaturesSection() {
   return (
-    <section className=" bg-white px-6 md:px-16">
+    <section className="bg-white px-4 sm:px-6 lg:px-8">
 
       {/* GRID SYSTEM */}
       <div className="

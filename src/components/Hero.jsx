@@ -5,7 +5,7 @@ import Image from "next/image";
 export default function HeroSection() {
   return (
     <section className="min-h-screen  overflow-hidden relative">
-      <div className="container mx-auto px-4 py-16 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-20 items-center">
 
           {/* Left Content */}
