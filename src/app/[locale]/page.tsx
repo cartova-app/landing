@@ -1,4 +1,3 @@
-import Header from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import { FeatureCard } from '@/components/FeatureCard';
 import { cn } from "@/lib/utils";
@@ -23,6 +22,7 @@ import {
 } from "@/components/ui/accordion";
 import PaymentsSection from '@/components/PaymentsSection';
 import { LuArrowRight } from 'react-icons/lu';
+import { Navbar } from '@/components/Navbar';
 
 
 export default function Home() {
@@ -73,7 +73,7 @@ export default function Home() {
 
   return (
     <div className='min-h-screen bg-[#F1F9FD]'>
-      <Header />
+      <Navbar />
       <Hero />
       <PaymentsSection />
       <FeatuersSection />

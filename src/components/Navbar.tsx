@@ -1,109 +1,160 @@
 "use client";
 
+import { Menu, X } from "lucide-react";
+import { useRef, useState } from "react";
+
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { useClickOutside } from "@/hooks/use-click-outside";
+import { useIsMobile } from "@/hooks/use-mobile";
 import Link from "next/link";
 import Image from "next/image";
-import { useState, useMemo } from "react";
-import { Button } from "../components/ui/button";
-import { useTranslations } from "next-intl";
-import { LuMenu, LuX } from "react-icons/lu";
 
-// ---------------- Navbar ----------------
-function Navbar() {
-    const [isOpen, setIsOpen] = useState(false);
-    const t = useTranslations('navabr');
-    const menuItems = useMemo(
-        () => [
-            { name: 'Services', href: "/" },
-            { name: "Why Cartova", href: "/about" },
-            { name: "Pricing", href: "/faq" },
-            { name: "About Us", href: "/contact" },
-        ],
-        []
-    );
+// Defaults to Tailwind's md: breakpoint.
+// Change to 1024 + use lg: classes for 1024px breakpoint or whatever breakpoint you want to use
+const MOBILE_BREAKPOINT = 768;
 
-    return (
-        <header className="sticky top-4 z-50 bg-transparent">
-            <div className="container mx-auto bg-white rounded-xl flex items-center justify-between py-4 px-6 shadow">
-                {/* Logo */}
-                <Link href="/" className="flex items-center gap-2">
-                    <div className="relative w-[11.6rem] h-12">
-                        <Image
-                            src="/logo.png"
-                            alt="Sahem Financial"
-                            fill
-                            className="object-contain"
-                            priority
-                        />
-                    </div>
-                </Link>
+export function Navbar() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const toggleMenu = () => setIsMenuOpen((prev) => !prev);
 
+  const navigationContainerRef = useRef<HTMLDivElement>(null);
+  const isMobile = useIsMobile(MOBILE_BREAKPOINT);
 
-                {/* Desktop Nav */}
-                <nav className="hidden md:flex items-center gap-8">
-                    {menuItems.map((item, index) => (
-                        <Link
-                            key={index}
-                            href={item.href}
-                            className="text-[#000] font-cairo text-base font-semibold leading-none"
-                        >
-                            {item.name}
-                        </Link>
-                    ))}
-                </nav>
+  useClickOutside(navigationContainerRef, () => {
+    if (isMobile && isMenuOpen) {
+      setIsMenuOpen(false);
+    }
+  });
 
-                {/* Right side */}
-                <div className="hidden md:flex items-center gap-4">
-                    <Button
-                        variant="primary"
-                        className={'w-35'}
-
-                    >
-                        Create Store
-                    </Button>
-                    <Button
-                        variant="outline"
-                        className={'w-35'}
-
-                    >
-                        Log in
-                    </Button>
-                </div>
-
-                {/* Mobile Hamburger */}
-                <button
-                    className="md:hidden"
-                    onClick={() => setIsOpen(!isOpen)}
-                    aria-label="Toggle menu"
-                >
-                    {isOpen ? <LuX size={24} /> : <LuMenu size={24} />}
-                </button>
+  return (
+    <header className="sticky top-0 z-50 flex justify-center px-4 py-3 sm:py-5 w-full bg-transparent">
+      <div
+        className="w-full max-w-7xl bg-background/80 backdrop-blur-md rounded-2xl flex flex-col md:flex-row justify-between items-center py-4 px-4 sm:px-10 shadow-sm border transition-all ease-in-out"
+        role="navigation"
+        aria-label="Website top navigation"
+        ref={navigationContainerRef}
+      >
+        {/* Logo and Toggle Mobile Nav Button */}
+        <div className="flex w-full items-center justify-between md:w-auto">
+          <Link href="/" className="flex items-center gap-2 shrink-0">
+            <div className="relative w-32 sm:w-36 h-9">
+              <Image
+                src="/logo.png"
+                alt="Cartova"
+                fill
+                className="object-contain"
+                priority
+              />
             </div>
+          </Link>
 
-            {/* Mobile Menu */}
-            {isOpen && (
-                <div className="md:hidden container mx-auto bg-white rounded-xl mt-2 shadow border">
-                    <nav className="flex flex-col gap-4 p-4">
-                        <Link href="/about" className="text-gray-700 hover:text-primary">
-                            About Us
-                        </Link>
-                        <Link href="/faq" className="text-gray-700 hover:text-primary">
-                            FAQ
-                        </Link>
-                        <Link href="/contact" className="text-gray-700 hover:text-primary">
-                            Contact Us
-                        </Link>
-                        <div className="flex flex-col gap-2 pt-4 border-t">
-
-                            <Button size="sm" className="w-full">
-                                Login
-                            </Button>
-                        </div>
-                    </nav>
-                </div>
+          {/* Toggle Mobile Nav Button - Visible on screen sizes < 768px */}
+          <Button
+            variant="ghost"
+            size="icon"
+            className="md:hidden"
+            onClick={toggleMenu}
+            aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          >
+            {isMenuOpen ? (
+              <X className="animate-in zoom-in-50" />
+            ) : (
+              <Menu className="animate-in zoom-in-50" />
             )}
-        </header>
+          </Button>
+        </div>
 
-    );
+        {/* Desktop Navigation - Visible on screen sizes ≥ 768px */}
+        <div className="hidden flex-1 justify-between gap-4 md:flex md:items-center">
+          <nav className="mx-auto flex items-center gap-2">
+            {NAV_ITEMS.map((item) => {
+              // Replace with actual active link detection
+
+              const isActive = item.href === "/pathname";
+              return (
+                // Replace with actual navigation link
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className={cn(
+                    "rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent/50 hover:text-accent-foreground",
+                    isActive && "bg-accent text-accent-foreground"
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <ActionButtons />
+        </div>
+
+        {/* Mobile Navigation - Visible on screen sizes < 768px */}
+        <div
+          className={cn(
+            "grid transition-all duration-300 ease-in-out md:hidden",
+            isMenuOpen
+              ? "grid-rows-[1fr] pt-5 opacity-100"
+              : "pointer-events-none grid-rows-[0fr] opacity-0"
+          )}
+        >
+          <div
+            className={cn(isMenuOpen ? "overflow-visible" : "overflow-hidden")}
+            inert={!isMenuOpen || undefined}
+            aria-hidden={!isMenuOpen}
+          >
+            <div className="flex flex-col items-center gap-9 text-center">
+              <nav className="flex w-full flex-col items-center gap-2">
+                {NAV_ITEMS.map((item) => {
+                  // Replace with actual active link detection
+
+                  const isActive = item.href === "/pathname";
+                  return (
+                    // Replace with actual navigation link
+                    <Link
+                      key={item.label}
+                      href={item.href}
+                      className={cn(
+                        "w-full rounded-md px-2 py-3.5 text-base font-medium transition-colors hover:bg-accent/50 hover:text-accent-foreground",
+                        isActive && "bg-accent text-accent-foreground"
+                      )}
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
+              </nav>
+
+              <div className="w-full">
+                <ActionButtons />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+  );
 }
 
-export default Navbar;
+function ActionButtons() {
+  return (
+    <div className="flex flex-col gap-2 md:flex-row">
+      <Button variant="ghost" className="w-full md:w-fit font-semibold h-9 px-5 rounded-lg">
+        Log in
+      </Button>
+      <Button className="w-full md:w-fit font-semibold h-9 px-5 rounded-lg bg-yellow-300 hover:bg-yellow-400 text-black shadow-sm border-none">
+        Create Store
+      </Button>
+    </div>
+  );
+}
+
+const NAV_ITEMS = [
+  { label: "Services", href: "/" },
+  { label: "Why Cartova", href: "/about" },
+  { label: "Pricing", href: "/faq" },
+  { label: "About Us", href: "/contact" },
+];
