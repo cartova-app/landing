@@ -5,7 +5,7 @@ import { FaXTwitter } from "react-icons/fa6";
 
 export default function Footer() {
   return (
-    <footer className="w-full border-t border-gray-200 dark:border-neutral-800 bg-white dark:bg-[#0a0a0a] mt-20 shadow-[0_-4px_12px_rgba(0,0,0,0.04)] dark:shadow-none transition-colors duration-300">
+    <footer className="w-full border-t border-gray-200 dark:border-neutral-800 bg-white dark:bg-[#0a0a0a] shadow-[0_-4px_12px_rgba(0,0,0,0.04)] dark:shadow-none transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-6 py-16">
         <div className="flex flex-col items-center gap-12">
 

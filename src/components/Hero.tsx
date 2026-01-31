@@ -150,7 +150,7 @@ export default function HeroSection() {
                 className="relative w-full lg:mr-[-80px] xl:mr-[-120px] 2xl:mr-[-160px]"
               >
                 {/* Soft glow behind image */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#F1F9FD] dark:from-[#0a0a0a] via-transparent to-transparent lg:hidden pointer-events-none z-10" />
+                <div className="absolute w-screen inset-0 bg-gradient-to-t from-[#F1F9FD] dark:from-[#0a0a0a] via-transparent to-transparent lg:hidden pointer-events-none z-10" />
 
                 <Image
                   src="/HeroMockup.png"
