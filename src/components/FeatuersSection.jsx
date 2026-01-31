@@ -2,7 +2,10 @@
 
 import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import { Lock, Database, Home, Wallet } from "lucide-react";
+import CartIcon from "../../public/icons/CartIcon";
+import PaypaIcon from "../../public/icons/PaypaIcon";
+import DatabaseIcon from "../../public/icons/DatabaseIcon";
+import FinanceIcon from "../../public/icons/FinanceIcon";
 
 export default function FeaturesSection() {
   return (
@@ -21,36 +24,36 @@ export default function FeaturesSection() {
         py-16
       ">
         <FeatureCard
-          icon={<Lock className="w-10 h-10" />}
+          icon={< CartIcon className="w-10 h-10" />}
           text="Create your online store instantly—no technical skills needed"
-          bg="from-green-200 to-green-300"
-          iconBg="bg-green-300/80"
+          bg="bg-[#C6F6D5]"
+          iconBg="bg-gray-100"
           className='col-span-4 sm:col-span-2 lg:col-span-3 xl:col-span-5'
         />
 
         <FeatureCard
-          icon={<Wallet className="w-10 h-10" />}
+          icon={<PaypaIcon className="w-10 h-10" />}
           text="Manage products, orders, payments, and shipping from one smart dashboard"
-          bg="from-purple-100 to-purple-200"
-          iconBg="bg-purple-300/80"
+          bg="bg-[#F5F5F5]"
+          iconBg="bg-[#E9D8FD]"
           className='col-span-8 sm:col-span-2 lg:col-span-3 xl:col-span-7'
 
         />
 
         <FeatureCard
-          icon={<Database className="w-10 h-10" />}
+          icon={<DatabaseIcon className="w-10 h-10" />}
           text="Developers build faster with modular backend services and clean APIs"
-          bg="from-indigo-100 to-indigo-200"
-          iconBg="bg-indigo-300/80"
+          bg="bg-[#F5F5F5]"
+          iconBg="bg-[#E9D8FD]"
           className='col-span-8 sm:col-span-2 lg:col-span-3 xl:col-span-7'
 
         />
 
         <FeatureCard
-          icon={<Home className="w-10 h-10" />}
+          icon={<FinanceIcon className="w-10 h-10" />}
           text="A unified platform designed for seamless scaling and digital growth"
-          bg="from-yellow-200 to-yellow-300"
-          iconBg="bg-yellow-300/80"
+          bg="bg-[#F6FFC0]"
+          iconBg="bg-[#F5F5F5]"
           className='col-span-4 sm:col-span-2 lg:col-span-3 xl:col-span-5'
 
         />
@@ -84,21 +87,22 @@ function FeatureCard({ icon, text, bg, iconBg, className }) {
         {/* Icon */}
         <div
           className={`
+            rounded-full
             flex items-center justify-center
             w-20 h-20
-            rounded-3xl shadow-lg ${iconBg}
+            shadow-lg ${iconBg}
             backdrop-blur-md
             transition-all duration-300
             group-hover:scale-110 group-hover:shadow-xl
           `}
         >
-          <span className="transition-transform duration-300 group-hover:-translate-y-1">
+          <span className=" transition-transform duration-300 group-hover:-translate-y-1">
             {icon}
           </span>
         </div>
 
         {/* Text */}
-        <p className="text-lg font-semibold text-gray-800 leading-relaxed">
+        <p className="font-satoshi font-medium text-[18px] leading-6 tracking-normal text-center">
           {text}
         </p>
 

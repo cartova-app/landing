@@ -10,11 +10,16 @@ const PaymentsSection = () => {
         "/CashApp.png",
         "/Paypal.png",
         "/Square.png",
+        "/Payoneer.png",
+        "/Payoneer.png",
+        "/Payoneer.png",
+        "/Payoneer.png",
     ]
     return (
         <div className="bg-white">
             <Marquee
                 pauseOnHover
+                speed={100}
                 className="container mx-auto py-6 flex items-center"
             >
                 {
@@ -24,8 +29,8 @@ const PaymentsSection = () => {
                             src={payment}
                             alt="Stripe"
                             width={160}
-                            height={50}
-                            className="h-12 w-auto mx-6 object-contain"
+                            height={64}
+                            className="mx-6 object-contain"
                         />
                     ))
                 }
