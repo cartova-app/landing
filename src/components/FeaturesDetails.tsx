@@ -11,7 +11,7 @@ export default function FeaturesDetails() {
       title: "Create your store",
       image:
         "/features/1.webp",
-      bg: "bg-green-200",
+      bg: "bg-green-200 dark:bg-green-900/40",
       items: [
         "Free Responsive Themes",
         "In-page content editor",
@@ -23,7 +23,7 @@ export default function FeaturesDetails() {
       title: "Sell Your Product",
       image:
         "/features/2.jpeg",
-      bg: "bg-green-200",
+      bg: "bg-green-200 dark:bg-green-900/40",
       items: [
         "Paypal + Stripe Payment Processing",
         "Unlimited Product Options",
@@ -34,7 +34,7 @@ export default function FeaturesDetails() {
       title: "Grow your Business",
       image:
         "/features/3.jpg",
-      bg: "bg-green-200",
+      bg: "bg-green-200 dark:bg-green-900/40",
       items: [
         "Simple Social Management",
         "At-a-Glance Reporting Tools",
@@ -44,10 +44,10 @@ export default function FeaturesDetails() {
   ];
 
   return (
-    <section className="bg-white w-full flex flex-col items-center">
-      
+    <section className="bg-white dark:bg-[#0a0a0a] w-full flex flex-col items-center transition-colors duration-300">
+
       {/* MAIN TITLE WITH ANTON FONT */}
-      <h2 className="text-4xl font-anton text-center pt-16 pb-12">
+      <h2 className="text-4xl font-anton text-center pt-16 pb-12 text-gray-900 dark:text-white">
         Get Everything you need for your online store
       </h2>
 
@@ -62,7 +62,7 @@ export default function FeaturesDetails() {
             viewport={{ once: true }}
           >
             <Card
-              className="rounded-2xl shadow-md hover:shadow-xl transition-shadow ease-out duration-300 border-none h-full min-h-[520px] flex flex-col"
+              className="rounded-2xl shadow-md hover:shadow-xl transition-shadow ease-out duration-300 border-none dark:border dark:border-neutral-800 h-full min-h-[520px] flex flex-col bg-white dark:bg-[#141414]"
             >
               <CardContent className="p-6 flex flex-col items-center gap-6 flex-1">
 
@@ -76,7 +76,7 @@ export default function FeaturesDetails() {
                   />
 
                   {/* TITLE USING ANTON FONT */}
-                  <h3 className="relative z-20 text-2xl text-gray-500 font-anton text-center mt-6">
+                  <h3 className="relative z-20 text-2xl text-gray-500 dark:text-neutral-400 font-anton text-center mt-6">
                     {f.title}
                   </h3>
 
@@ -94,9 +94,9 @@ export default function FeaturesDetails() {
                   {f.items.map((item, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-2 text-gray-700"
+                      className="flex items-start gap-2 text-gray-700 dark:text-neutral-300"
                     >
-                      <Check className="w-5 h-5 text-green-600" />
+                      <Check className="w-5 h-5 text-green-600 dark:text-green-500 flex-shrink-0" />
                       <span>{item}</span>
                     </li>
                   ))}

@@ -11,7 +11,7 @@ const PaymentsSection = () => {
         "/Square.png",
     ]
     return (
-        <div className="bg-white">
+        <div className="bg-white dark:bg-[#0a0a0a] transition-colors duration-300">
             <Marquee
                 pauseOnHover
                 className="container mx-auto py-6 flex items-center"
@@ -24,7 +24,7 @@ const PaymentsSection = () => {
                             alt="Stripe"
                             width={160}
                             height={50}
-                            className="h-12 w-auto mx-6 object-contain"
+                            className="h-12 w-auto mx-6 object-contain dark:brightness-0 dark:invert dark:opacity-70"
                         />
                     ))
                 }

@@ -27,11 +27,11 @@ export default function PricingPlans() {
   ];
 
   return (
-    <section className="w-full bg-white flex flex-col items-center">
-      <h2 className="text-4xl  text-center font-anton pt-16 pb-4">
+    <section className="w-full bg-white dark:bg-[#0a0a0a] flex flex-col items-center transition-colors duration-300">
+      <h2 className="text-4xl text-center font-anton pt-16 pb-4 text-gray-900 dark:text-white">
         Are you ready to deliver your products over the world ?
       </h2>
-      <p className="text-lg text-gray-600 text-center pb-10">
+      <p className="text-lg text-gray-600 dark:text-neutral-400 text-center pb-10">
         Choose your favorite plan
       </p>
 
@@ -47,30 +47,30 @@ export default function PricingPlans() {
             <Card
               className={`rounded-3xl shadow-md hover:shadow-xl transition-all duration-300 
               ${plan.highlight
-                  ? "bg-purple-100 scale-[1.03]"
-                  : "bg-white hover:scale-[1.02]"
+                  ? "bg-purple-100 dark:bg-purple-900/30 scale-[1.03] dark:border-purple-800/50"
+                  : "bg-white dark:bg-[#141414] hover:scale-[1.02] dark:border-neutral-800"
                 }`}
             >
               <CardContent className="p-8 flex flex-col items-center gap-6">
-                <h3 className="text-2xl font-semibold">{plan.name}</h3>
-                <p className="text-gray-700">{plan.price}</p>
+                <h3 className="text-2xl font-semibold text-gray-900 dark:text-white">{plan.name}</h3>
+                <p className="text-gray-700 dark:text-neutral-300">{plan.price}</p>
 
-                <div className="w-full h-px bg-gray-300 my-1" />
+                <div className="w-full h-px bg-gray-300 dark:bg-neutral-700 my-1" />
 
                 <ul className="w-full flex flex-col gap-3 mt-2">
                   {plan.features.map((feature, idx) => (
                     <li
                       key={idx}
-                      className="flex items-center gap-2 text-gray-700"
+                      className="flex items-center gap-2 text-gray-700 dark:text-neutral-300"
                     >
-                      <LuCheck className="w-5 h-5 text-purple-500" />
+                      <LuCheck className="w-5 h-5 text-purple-500 dark:text-purple-400" />
                       <span>{feature}</span>
                     </li>
                   ))}
                 </ul>
 
                 <button
-                  className="mt-6 text-black font-medium hover:opacity-70 flex items-center gap-2"
+                  className="mt-6 text-black dark:text-white font-medium hover:opacity-70 flex items-center gap-2 transition-opacity"
                 >
                   Choose Plan <LuArrowRight className="w-4 h-4" />
                 </button>
@@ -82,4 +82,3 @@ export default function PricingPlans() {
     </section>
   );
 }
-

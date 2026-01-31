@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useClickOutside } from "@/hooks/use-click-outside";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -43,7 +44,7 @@ export function Navbar() {
                 src="/logo.png"
                 alt="Cartova"
                 fill
-                className="object-contain"
+                className="object-contain dark:brightness-0 dark:invert"
                 priority
               />
             </div>
@@ -88,7 +89,10 @@ export function Navbar() {
             })}
           </nav>
 
-          <ActionButtons />
+          <div className="flex items-center gap-3">
+            <ThemeToggle />
+            <ActionButtons />
+          </div>
         </div>
 
         {/* Mobile Navigation - Visible on screen sizes < 768px */}
@@ -128,7 +132,8 @@ export function Navbar() {
                 })}
               </nav>
 
-              <div className="w-full">
+              <div className="w-full flex flex-col items-center gap-4">
+                <ThemeToggle />
                 <ActionButtons />
               </div>
             </div>
