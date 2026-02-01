@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/accordion";
 import { LuArrowRight } from 'react-icons/lu';
 
-export default function FAQ() {
+export function FAQ() {
     const faqs = [
         {
             question: "Can I build my store by myself or need to develop?",
@@ -39,7 +39,7 @@ export default function FAQ() {
     ];
 
     return (
-        <section className="relative bg-gradient-to-b from-white via-gray-50/20 to-white dark:from-[#0a0a0a] dark:via-[#0f0f0f] dark:to-[#0a0a0a] overflow-hidden transition-colors duration-300">
+        <section className="relative bg-gradient-to-b from-white via-gray-50/20 to-white dark:from-[#0a0a0a] dark:via-[#0f0f0f] dark:to-[#0a0a0a] overflow-hidden">
             {/* Background decoration */}
             <div className="absolute inset-0 bg-grid-pattern opacity-[0.02] dark:opacity-[0.05]" />
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-r from-gray-100/30 to-purple-100/30 dark:from-neutral-500/5 dark:to-neutral-500/5 rounded-full blur-3xl" />
@@ -54,14 +54,14 @@ export default function FAQ() {
                     </p>
                 </div>
 
-                <Accordion type="single" collapsible defaultValue="item-0" className="w-full space-y-6 mb-12">
+                <Accordion type="single" collapsible defaultValue="item-0" className="w-full space-y-6 mb-0">
                     {faqs.map((faq, index) => (
                         <AccordionItem
                             key={index}
                             value={`item-${index}`}
                             className={cn(
                                 "overflow-hidden rounded-2xl border border-gray-200/60 dark:border-neutral-700/40 bg-white/80 dark:bg-neutral-800/50 backdrop-blur-sm shadow-lg shadow-gray-200/50 dark:shadow-black/30",
-                                "transition-all duration-300 hover:shadow-xl hover:shadow-gray-300/50 dark:hover:shadow-black/40 hover:border-gray-300/60 dark:hover:border-neutral-600/40",
+                                "hover:shadow-xl hover:shadow-gray-300/50 dark:hover:shadow-black/40 hover:border-gray-300/60 dark:hover:border-neutral-600/40",
                                 "data-[state=open]:shadow-xl data-[state=open]:shadow-gray-200/50 dark:data-[state=open]:shadow-black/30 data-[state=open]:border-gray-400/60 dark:data-[state=open]:border-neutral-500/50",
                                 "data-[state=open]:ring-2 data-[state=open]:ring-gray-500/20 dark:data-[state=open]:ring-neutral-400/20"
                             )}
@@ -71,7 +71,7 @@ export default function FAQ() {
                                     "px-6 py-6 text-left font-anton text-lg text-black dark:text-white",
                                     "hover:bg-gradient-to-r hover:from-gray-50/50 hover:to-purple-50/30 dark:hover:from-neutral-700/30 dark:hover:to-neutral-700/30 hover:no-underline",
                                     "data-[state=open]:bg-gradient-to-r data-[state=open]:from-gray-50/70 data-[state=open]:to-purple-50/40 dark:data-[state=open]:from-neutral-700/40 dark:data-[state=open]:to-neutral-700/40",
-                                    "flex justify-between items-center gap-4 transition-all duration-300"
+                                    "flex justify-between items-center gap-4"
                                 )}
                             >
                                 <span className="pr-4">{faq.question}</span>
@@ -86,11 +86,11 @@ export default function FAQ() {
                     ))}
                 </Accordion>
 
-                <div className="text-center pb-16">
+                <div className="text-center mb-0">
                     <p className="text-gray-600 dark:text-neutral-400 mb-4">Still have questions?</p>
                     <a
                         href="#contact"
-                        className="inline-flex items-center gap-2 text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 font-semibold transition-colors group"
+                        className="inline-flex items-center gap-2 text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 font-semibold group"
                     >
                         Get in touch with our team
                         <LuArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

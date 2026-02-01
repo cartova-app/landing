@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import Image from "next/image";
 
-export default function FeaturesDetails() {
+export function FeaturesDetails() {
   const features = [
     {
       title: "Create your store",

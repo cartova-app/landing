@@ -4,7 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { motion } from "framer-motion";
 import { LuArrowRight, LuCheck } from "react-icons/lu";
 
-export default function PricingPlans() {
+export function PricingPlans() {
   const plans = [
     {
       name: "Gold",

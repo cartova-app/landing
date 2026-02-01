@@ -3,8 +3,8 @@
 import Marquee from "react-fast-marquee";
 import Image from "next/image";
 
-const PaymentsSection = () => {
-    const payments = [
+export function PartnersSection() {
+    const partners = [
         "/Stripe.png",
         "/CashApp.png",
         "/Paypal.png",
@@ -17,10 +17,10 @@ const PaymentsSection = () => {
                 className="container mx-auto py-6 flex items-center"
             >
                 {
-                    payments.map((payment, idx) => (
+                    partners.map((partner, idx) => (
                         <Image
                             key={idx}
-                            src={payment}
+                            src={partner}
                             alt="Stripe"
                             width={160}
                             height={50}
@@ -33,4 +33,3 @@ const PaymentsSection = () => {
     );
 };
 
-export default PaymentsSection;

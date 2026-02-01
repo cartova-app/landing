@@ -3,10 +3,10 @@ import Image from "next/image";
 import { FaFacebook, FaInstagram, FaLinkedin } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
 
-export default function Footer() {
+export function Footer() {
   return (
-    <footer className="w-full border-t border-gray-200 dark:border-neutral-800 bg-white dark:bg-[#0a0a0a] shadow-[0_-4px_12px_rgba(0,0,0,0.04)] dark:shadow-none transition-colors duration-300">
-      <div className="max-w-7xl mx-auto px-6 py-16">
+    <footer className="w-full bg-white dark:bg-[#0a0a0a]">
+      <div className="max-w-7xl mx-auto px-6 pt-0 pb-16">
         <div className="flex flex-col items-center gap-12">
 
           {/* Logo */}
@@ -16,7 +16,7 @@ export default function Footer() {
                 src="/logo.png"
                 alt="Sahem Financial"
                 fill
-                className="object-contain dark:brightness-110"
+                className="object-contain dark:brightness-0 dark:invert"
                 priority
               />
             </div>
@@ -48,7 +48,7 @@ export default function Footer() {
                   {section.links.map((item) => (
                     <li
                       key={item}
-                      className="text-gray-600 dark:text-neutral-400 hover:text-black dark:hover:text-white cursor-pointer transition-colors duration-200"
+                      className="text-gray-600 dark:text-neutral-400 hover:text-black dark:hover:text-white cursor-pointer"
                     >
                       {item}
                     </li>
@@ -78,7 +78,7 @@ export default function Footer() {
                 <button
                   key={i}
                   aria-label={item.label}
-                  className="p-2 rounded-lg border border-gray-200 dark:border-neutral-700 hover:border-gray-300 dark:hover:border-neutral-600 hover:bg-gray-50 dark:hover:bg-neutral-800 text-gray-600 dark:text-neutral-400 transition-all duration-200"
+                  className="p-2 rounded-lg border border-gray-200 dark:border-neutral-700 hover:border-gray-300 dark:hover:border-neutral-600 hover:bg-gray-50 dark:hover:bg-neutral-800 text-gray-600 dark:text-neutral-400"
                 >
                   {item.icon}
                 </button>
@@ -86,7 +86,7 @@ export default function Footer() {
             </div>
 
             {/* Language Selector */}
-            <div className="text-sm text-gray-600 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors cursor-pointer text-center md:text-right">
+            <div className="text-sm text-gray-600 dark:text-neutral-400 hover:text-black dark:hover:text-white cursor-pointer text-center md:text-right">
               English ▲
             </div>
           </div>

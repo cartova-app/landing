@@ -5,7 +5,7 @@ import { LuArrowRight, LuShoppingCart, LuMousePointer2, LuCalendar } from "react
 import Image from "next/image";
 import { motion } from "framer-motion";
 
-export default function HeroSection() {
+export function HeroSection() {
   return (
     <section className="min-h-[100dvh] bg-[#F1F9FD] dark:bg-[#0a0a0a] overflow-hidden relative transition-colors duration-300">
       {/* Background gradient accent */}

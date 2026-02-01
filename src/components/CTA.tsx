@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { LuArrowRight } from "react-icons/lu";
 
-const PromoBanner = () => {
+export function CTA() {
   return (
     <section className="relative w-full px-6 py-16 bg-white dark:bg-[#0a0a0a] transition-colors duration-300">
       <div
@@ -28,7 +28,7 @@ const PromoBanner = () => {
 
         {/* Content */}
         <h2 className="text-white text-3xl md:text-4xl font-bold">
-          Don't miss this opportunity and go deep
+          Don&apos;t miss this opportunity and go deep
           <br />
           into <span className="underline decoration-yellow-300">Cartova</span>
         </h2>
@@ -59,5 +59,3 @@ const PromoBanner = () => {
     </section>
   );
 };
-
-export default PromoBanner;
