@@ -1,12 +1,11 @@
 "use client";
 
-import React from "react";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { LuArrowRight } from "react-icons/lu";
 
-const PromoBanner = () => {
+export function CTA() {
   return (
-    <section className="relative w-full px-6 py-16">
+    <section className="relative w-full px-6 py-16 bg-white dark:bg-[#0a0a0a] transition-colors duration-300">
       <div
         className="
           relative
@@ -24,12 +23,12 @@ const PromoBanner = () => {
         "
       >
         {/* Decorative shapes */}
-        <div className="absolute left-0 top-0 opacity-30 w-1/3 h-full bg-[url('/left-shape.svg')] bg-contain bg-no-repeat"></div>
-        <div className="absolute right-0 bottom-0 opacity-30 w-1/3 h-full bg-[url('/right-shape.svg')] bg-contain bg-no-repeat"></div>
+        <div className="absolute -left-20 -top-20 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+        <div className="absolute -right-20 -bottom-20 w-64 h-64 bg-yellow-400/10 rounded-full blur-3xl"></div>
 
         {/* Content */}
         <h2 className="text-white text-3xl md:text-4xl font-bold">
-          Don’t miss this opportunity and go deep
+          Don&apos;t miss this opportunity and go deep
           <br />
           into <span className="underline decoration-yellow-300">Cartova</span>
         </h2>
@@ -40,6 +39,7 @@ const PromoBanner = () => {
 
         <Button
           className="
+            group
             mt-8 
             bg-yellow-300 text-black 
             font-semibold 
@@ -53,11 +53,9 @@ const PromoBanner = () => {
           "
         >
           Get Started
-          <ArrowRight className="ml-2 h-4 w-4 transition-all group-hover:translate-x-1" />
+          <LuArrowRight className="ml-2 h-4 w-4 transition-all group-hover:translate-x-1" />
         </Button>
       </div>
     </section>
   );
 };
-
-export default PromoBanner;

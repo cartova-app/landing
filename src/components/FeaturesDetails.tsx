@@ -1,17 +1,17 @@
 "use client";
 
-import React from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
+import Image from "next/image";
 
-export default function FeaturesDetails() {
+export function FeaturesDetails() {
   const features = [
     {
       title: "Create your store",
       image:
-        "https://www.themeignite.com/cdn/shop/files/IgnitePremiumHomeDecorThemeProductImage.png?v=1688475195",
-      bg: "bg-green-200",
+        "/features/1.webp",
+      bg: "bg-green-200 dark:bg-green-900/40",
       items: [
         "Free Responsive Themes",
         "In-page content editor",
@@ -22,8 +22,8 @@ export default function FeaturesDetails() {
     {
       title: "Sell Your Product",
       image:
-        "https://media.licdn.com/dms/image/v2/D4D22AQE9C4T-tK-I0A/feedshare-shrink_800/B4DZUiepKyHIAg-/0/1740040214654?e=2147483647&v=beta&t=P1diw4aUsJY3WBa3SY_VYT832wGatl0V29Nd9p9VIVw",
-      bg: "bg-green-200",
+        "/features/2.jpeg",
+      bg: "bg-green-200 dark:bg-green-900/40",
       items: [
         "Paypal + Stripe Payment Processing",
         "Unlimited Product Options",
@@ -33,8 +33,8 @@ export default function FeaturesDetails() {
     {
       title: "Grow your Business",
       image:
-        "https://i.pinimg.com/474x/fb/0b/52/fb0b52ceb841d168c9ae4554f0729736.jpg",
-      bg: "bg-green-200",
+        "/features/3.jpg",
+      bg: "bg-green-200 dark:bg-green-900/40",
       items: [
         "Simple Social Management",
         "At-a-Glance Reporting Tools",
@@ -44,10 +44,10 @@ export default function FeaturesDetails() {
   ];
 
   return (
-    <section className="bg-white w-full flex flex-col items-center px-2 sm:px-4">
+    <section className="bg-white dark:bg-[#0a0a0a] w-full flex flex-col items-center px-2 sm:px-4 transition-colors duration-300">
       
       {/* MAIN TITLE */}
-      <h2 className="text-4xl font-anton text-center pt-16 pb-12">
+      <h2 className="text-4xl font-anton text-center pt-16 pb-12 text-gray-900 dark:text-white">
         Get Everything you need for your online store
       </h2>
 
@@ -69,7 +69,7 @@ export default function FeaturesDetails() {
             viewport={{ once: true }}
           >
             <Card
-              className="rounded-2xl shadow-md hover:shadow-xl transition-shadow ease-out duration-300 border-none h-full min-h-[520px] flex flex-col"
+              className="rounded-2xl shadow-md hover:shadow-xl transition-shadow ease-out duration-300 border-none dark:border dark:border-neutral-800 h-full min-h-[520px] flex flex-col bg-white dark:bg-[#141414]"
             >
               <CardContent className="p-6 flex flex-col items-center gap-6 flex-1">
 
@@ -81,14 +81,16 @@ export default function FeaturesDetails() {
                     rounded-[0px] rounded-tl-[100px] rounded-br-[100px]`}
                   />
 
-                  <h3 className="relative z-20 text-2xl text-gray-500 font-anton text-center mt-6">
+                  <h3 className="relative z-20 text-2xl text-gray-500 dark:text-neutral-400 font-anton text-center mt-6">
                     {f.title}
                   </h3>
 
-                  <img
+                  <Image
                     src={f.image}
                     alt={f.title}
-                    className="relative z-10 mt-6 w-[85%] rounded-2xl shadow-md"
+                    width={400}
+                    height={300}
+                    className="relative z-10 mt-6 w-[85%] h-auto rounded-2xl shadow-md"
                   />
                 </div>
 
@@ -96,9 +98,9 @@ export default function FeaturesDetails() {
                   {f.items.map((item, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-2 text-gray-700"
+                      className="flex items-start gap-2 text-gray-700 dark:text-neutral-300"
                     >
-                      <Check className="w-5 h-5 text-green-600" />
+                      <Check className="w-5 h-5 text-green-600 dark:text-green-500 flex-shrink-0" />
                       <span>{item}</span>
                     </li>
                   ))}
