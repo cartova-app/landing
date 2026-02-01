@@ -1,6 +1,6 @@
 import Header from '@/components/Navbar';
 import Hero from '@/components/Hero';
-import { FeatureCard } from '@/components/FeatureCard';
+// import { FeatureCard } from '@/components/FeatureCard';
 import { cn } from "@/lib/utils";
 import { useTranslations } from 'next-intl';
 import FeatuersSection from '@/components/FeatuersSection';
@@ -79,41 +79,8 @@ export default function Home() {
       <FeatuersSection />
       <FeaturesDetails />
       <PricingPlans />
-      <PromoBanner />
 
-      {/* Enhanced Features Carousel Section */}
-      <section className='relative bg-gradient-to-br from-blue-50/40 via-white to-purple-50/30 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 overflow-hidden'>
-        {/* Background decoration */}
-        <div className="absolute inset-0 bg-grid-pattern opacity-[0.02] dark:opacity-[0.05]" />
-        <div className="absolute top-0 right-0 w-96 h-96 bg-blue-200/20 dark:bg-blue-500/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-200/20 dark:bg-purple-500/5 rounded-full translate-y-1/2 -translate-x-1/2" />
-
-        <div className='container mx-auto px-6 py-16 relative z-10'>
-          <div className="max-w-3xl mx-auto text-center mb-12">
-            <h2 className='text-4xl md:text-5xl lg:text-6xl font-bold mb-6 bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 dark:from-white dark:via-gray-100 dark:to-white bg-clip-text text-transparent'>
-              {t('title')}
-            </h2>
-            <div className="w-24 h-1.5 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto rounded-full" />
-          </div>
-
-          <Carousel className='w-full max-w-6xl mx-auto pb-16'>
-            <CarouselContent className="-ml-4">
-              {features.map((feature, idx) => (
-                <CarouselItem key={idx} className='pl-4 md:basis-1/2 lg:basis-1/3'>
-                  <div className="h-full transform transition-all duration-300 hover:scale-[1.02]">
-                    <FeatureCard
-                      title={feature.title}
-                      description={feature.description}
-                    />
-                  </div>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            <CarouselPrevious className="hidden md:flex -left-12 lg:-left-16 shadow-lg hover:shadow-xl transition-shadow border-2" />
-            <CarouselNext className="hidden md:flex -right-12 lg:-right-16 shadow-lg hover:shadow-xl transition-shadow border-2" />
-          </Carousel>
-        </div>
-      </section>
+     
 
       {/* Enhanced FAQ Section */}
       <section className="relative bg-gradient-to-b from-white via-blue-50/20 to-white dark:from-gray-950 dark:via-gray-900 dark:to-gray-950 overflow-hidden">
@@ -175,6 +142,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <PromoBanner />
 
       <Footer />
     </div>

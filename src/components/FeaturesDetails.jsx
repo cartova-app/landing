@@ -44,14 +44,21 @@ export default function FeaturesDetails() {
   ];
 
   return (
-    <section className="bg-white w-full flex flex-col items-center">
+    <section className="bg-white w-full flex flex-col items-center px-2 sm:px-4">
       
-      {/* MAIN TITLE WITH ANTON FONT */}
+      {/* MAIN TITLE */}
       <h2 className="text-4xl font-anton text-center pt-16 pb-12">
         Get Everything you need for your online store
       </h2>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-6xl w-full px-4 pb-16">
+      <div
+        className="
+          grid grid-cols-1 md:grid-cols-3 gap-10
+          max-w-6xl w-full
+          px-6 sm:px-8 md:px-6 lg:px-4
+          pb-16
+        "
+      >
         {features.map((f, i) => (
           <motion.div
             key={i}
@@ -66,21 +73,18 @@ export default function FeaturesDetails() {
             >
               <CardContent className="p-6 flex flex-col items-center gap-6 flex-1">
 
-                {/* GREEN BACKGROUND BLOB + TITLE ON TOP */}
+                {/* GREEN BLOB + TITLE */}
                 <div className="relative w-full flex flex-col items-center">
 
-                  {/* BLOB SHAPE */}
                   <div
                     className={`absolute top-0 w-full h-[200px] ${f.bg}
                     rounded-[0px] rounded-tl-[100px] rounded-br-[100px]`}
                   />
 
-                  {/* TITLE USING ANTON FONT */}
                   <h3 className="relative z-20 text-2xl text-gray-500 font-anton text-center mt-6">
                     {f.title}
                   </h3>
 
-                  {/* IMAGE */}
                   <img
                     src={f.image}
                     alt={f.title}

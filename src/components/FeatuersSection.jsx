@@ -6,26 +6,29 @@ import { Lock, Database, Home, Wallet } from "lucide-react";
 
 export default function FeaturesSection() {
   return (
-    <section className=" bg-white px-6 md:px-16">
+    <section className="bg-white px-6 md:px-16">
 
       {/* GRID SYSTEM */}
-      <div className="
-        container mx-auto
-        grid
-        grid-cols-1
-        sm:grid-cols-2
-        lg:grid-cols-3
-        xl:grid-cols-12
-        gap-8
-        place-items-stretch
-        py-16
-      ">
+      <div
+        className="
+          container mx-auto
+          grid
+          grid-cols-1
+          sm:grid-cols-2
+          lg:grid-cols-3
+          xl:grid-cols-12
+          gap-8
+          place-items-stretch
+          auto-rows-fr
+          py-16
+        "
+      >
         <FeatureCard
           icon={<Lock className="w-10 h-10" />}
           text="Create your online store instantly—no technical skills needed"
           bg="from-green-200 to-green-300"
           iconBg="bg-green-300/80"
-          className='col-span-4 sm:col-span-2 lg:col-span-3 xl:col-span-5'
+          className="col-span-4 sm:col-span-2 lg:col-span-3 xl:col-span-5"
         />
 
         <FeatureCard
@@ -33,8 +36,7 @@ export default function FeaturesSection() {
           text="Manage products, orders, payments, and shipping from one smart dashboard"
           bg="from-purple-100 to-purple-200"
           iconBg="bg-purple-300/80"
-          className='col-span-8 sm:col-span-2 lg:col-span-3 xl:col-span-7'
-
+          className="col-span-8 sm:col-span-2 lg:col-span-3 xl:col-span-7"
         />
 
         <FeatureCard
@@ -42,8 +44,7 @@ export default function FeaturesSection() {
           text="Developers build faster with modular backend services and clean APIs"
           bg="from-indigo-100 to-indigo-200"
           iconBg="bg-indigo-300/80"
-          className='col-span-8 sm:col-span-2 lg:col-span-3 xl:col-span-7'
-
+          className="col-span-8 sm:col-span-2 lg:col-span-3 xl:col-span-7"
         />
 
         <FeatureCard
@@ -51,11 +52,9 @@ export default function FeaturesSection() {
           text="A unified platform designed for seamless scaling and digital growth"
           bg="from-yellow-200 to-yellow-300"
           iconBg="bg-yellow-300/80"
-          className='col-span-4 sm:col-span-2 lg:col-span-3 xl:col-span-5'
-
+          className="col-span-4 sm:col-span-2 lg:col-span-3 xl:col-span-5"
         />
       </div>
-
     </section>
   );
 }
@@ -79,7 +78,7 @@ function FeatureCard({ icon, text, bg, iconBg, className }) {
         className
       )}
     >
-      <CardContent className="flex flex-col items-center text-center p-10 space-y-6">
+      <CardContent className="h-full flex flex-col items-center justify-center text-center p-10 space-y-6">
 
         {/* Icon */}
         <div
