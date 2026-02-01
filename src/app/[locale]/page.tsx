@@ -6,7 +6,6 @@ import PromoBanner from '@/components/PromoBanner';
 import Footer from '@/components/Footer';
 import PaymentsSection from '@/components/PaymentsSection';
 import { Navbar } from '@/components/Navbar';
-import FeaturesCarousel from '@/components/FeaturesCarousel';
 import FAQ from '@/components/FAQ';
 
 export default function Home() {
@@ -19,7 +18,6 @@ export default function Home() {
       <FeaturesDetails />
       <PricingPlans />
       <PromoBanner />
-      <FeaturesCarousel />
       <FAQ />
       <Footer />
     </div>
