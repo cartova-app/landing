@@ -135,9 +135,16 @@
     cursor: pointer;
   }
 
-  /* Smooth color transitions for theme switching */
-  html {
-    transition: background-color 0.3s ease, color 0.3s ease;
+  /* 
+   * Instant dark mode - make background-color transitions instant.
+   * We use a separate rule with higher specificity to override Tailwind's 
+   * transition-colors and transition-all classes, but only for background-color.
+   * All other transitions (transform, opacity, scale, etc.) remain untouched.
+   */
+  *,
+  *::before,
+  *::after {
+    transition-property: color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, scale, rotate, translate !important;
   }
 
   html.dark {
