@@ -79,7 +79,7 @@ export function Navbar() {
                   key={item.label}
                   href={item.href}
                   className={cn(
-                    "rounded-md px-4 py-2 text-sm font-medium transition-colors hover:bg-accent/50 hover:text-accent-foreground",
+                    "rounded-md px-4 py-2 text-sm font-medium transition-colors text-gray-700 dark:text-gray-200 hover:bg-accent/50 hover:text-accent-foreground",
                     isActive && "bg-accent text-accent-foreground"
                   )}
                 >
@@ -121,7 +121,7 @@ export function Navbar() {
                       key={item.label}
                       href={item.href}
                       className={cn(
-                        "w-full rounded-md px-2 py-3.5 text-base font-medium transition-colors hover:bg-accent/50 hover:text-accent-foreground",
+                        "w-full rounded-md px-2 py-3.5 text-base font-medium transition-colors text-gray-700 dark:text-gray-200 hover:bg-accent/50 hover:text-accent-foreground",
                         isActive && "bg-accent text-accent-foreground"
                       )}
                       onClick={() => setIsMenuOpen(false)}
@@ -147,7 +147,7 @@ export function Navbar() {
 function ActionButtons() {
   return (
     <div className="flex flex-col gap-2 md:flex-row">
-      <Button variant="ghost" className="w-full md:w-fit font-semibold h-9 px-5 rounded-lg">
+      <Button variant="ghost" className="w-full md:w-fit font-semibold h-9 px-5 rounded-lg text-gray-700 dark:text-gray-200">
         Log in
       </Button>
       <Button className="w-full md:w-fit font-semibold h-9 px-5 rounded-lg bg-yellow-300 hover:bg-yellow-400 text-black shadow-sm border-none">
