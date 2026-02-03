@@ -47,9 +47,11 @@ export function HeroSection() {
                 transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
                 className="pt-2"
               >
-                <Button variant="primary" className="w-full sm:w-auto">
-                  Create your own store
-                  <LuArrowRight className="w-4 h-4 ml-2" />
+                <Button variant="primary" className="w-full sm:w-auto" asChild>
+                  <a href="https://app.cartova.dev">
+                    Create your own store
+                    <LuArrowRight className="w-4 h-4 ml-2" />
+                  </a>
                 </Button>
               </motion.div>
 

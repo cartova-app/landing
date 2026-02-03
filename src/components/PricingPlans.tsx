@@ -27,7 +27,7 @@ export function PricingPlans() {
   ];
 
   return (
-    <section className="w-full bg-white dark:bg-[#0a0a0a] flex flex-col items-center px-2 sm:px-4 transition-colors duration-300">
+    <section id="pricing" className="w-full bg-white dark:bg-[#0a0a0a] flex flex-col items-center px-2 sm:px-4 transition-colors duration-300">
 
       {/* TITLE */}
       <h2 className="text-4xl text-center font-anton pt-16 pb-4 text-gray-900 dark:text-white">
@@ -98,10 +98,10 @@ export function PricingPlans() {
                 </ul>
 
                 {/* BUTTON */}
-                <button className="mt-auto text-black dark:text-white font-medium hover:opacity-70 flex items-center justify-center gap-2 transition-opacity">
+                <a href="https://app.cartova.dev" className="mt-auto text-black dark:text-white font-medium hover:opacity-70 flex items-center justify-center gap-2 transition-opacity">
                   Choose Plan
                   <LuArrowRight className="w-4 h-4" />
-                </button>
+                </a>
 
               </CardContent>
             </Card>

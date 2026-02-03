@@ -7,7 +7,7 @@ import { LuDatabase, LuLock, LuWallet } from "react-icons/lu";
 
 export function FeaturesSection() {
   return (
-    <section className="bg-white dark:bg-[#0a0a0a] px-6 md:px-16 transition-colors duration-300">
+    <section id="features" className="bg-white dark:bg-[#0a0a0a] px-6 md:px-16 transition-colors duration-300">
       {/* GRID SYSTEM */}
       <div
         className="

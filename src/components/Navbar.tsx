@@ -147,19 +147,18 @@ export function Navbar() {
 function ActionButtons() {
   return (
     <div className="flex flex-col gap-2 md:flex-row">
-      <Button variant="ghost" className="w-full md:w-fit font-semibold h-9 px-5 rounded-lg text-gray-700 dark:text-gray-200">
-        Log in
+      <Button variant="ghost" className="w-full md:w-fit font-semibold h-9 px-5 rounded-lg text-gray-700 dark:text-gray-200" asChild>
+        <a href="https://app.cartova.dev">Log in</a>
       </Button>
-      <Button className="w-full md:w-fit font-semibold h-9 px-5 rounded-lg bg-yellow-300 hover:bg-yellow-400 text-black shadow-sm border-none">
-        Create Store
+      <Button className="w-full md:w-fit font-semibold h-9 px-5 rounded-lg bg-yellow-300 hover:bg-yellow-400 text-black shadow-sm border-none" asChild>
+        <a href="https://app.cartova.dev">Create Store</a>
       </Button>
     </div>
   );
 }
 
 const NAV_ITEMS = [
-  { label: "Services", href: "/" },
-  { label: "Why Cartova", href: "/about" },
-  { label: "Pricing", href: "/faq" },
-  { label: "About Us", href: "/contact" },
+  { label: "Features", href: "#features" },
+  { label: "Pricing", href: "#pricing" },
+  { label: "FAQ", href: "#faq" },
 ];

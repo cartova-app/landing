@@ -39,7 +39,7 @@ export function FAQ() {
     ];
 
     return (
-        <section className="relative bg-gradient-to-b from-white via-gray-50/20 to-white dark:from-[#0a0a0a] dark:via-[#0f0f0f] dark:to-[#0a0a0a] overflow-hidden">
+        <section id="faq" className="relative bg-gradient-to-b from-white via-gray-50/20 to-white dark:from-[#0a0a0a] dark:via-[#0f0f0f] dark:to-[#0a0a0a] overflow-hidden">
             {/* Background decoration */}
             <div className="absolute inset-0 bg-grid-pattern opacity-[0.02] dark:opacity-[0.05]" />
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-r from-gray-100/30 to-purple-100/30 dark:from-neutral-500/5 dark:to-neutral-500/5 rounded-full blur-3xl" />

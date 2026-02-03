@@ -5,7 +5,7 @@ import { LuArrowRight } from "react-icons/lu";
 
 export function CTA() {
   return (
-    <section className="relative w-full px-6 py-16 bg-white dark:bg-[#0a0a0a] transition-colors duration-300">
+    <section id="cta" className="relative w-full px-6 py-16 bg-white dark:bg-[#0a0a0a] transition-colors duration-300">
       <div
         className="
           relative
@@ -51,9 +51,12 @@ export function CTA() {
             hover:-translate-y-1
             active:scale-95
           "
+          asChild
         >
-          Get Started
-          <LuArrowRight className="ml-2 h-4 w-4 transition-all group-hover:translate-x-1" />
+          <a href="https://app.cartova.dev">
+            Get Started
+            <LuArrowRight className="ml-2 h-4 w-4 transition-all group-hover:translate-x-1" />
+          </a>
         </Button>
       </div>
     </section>

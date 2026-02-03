@@ -14,7 +14,7 @@ export function Footer() {
             <div className="relative w-[11.6rem] h-12">
               <Image
                 src="/logo.png"
-                alt="Sahem Financial"
+                alt="Cartova"
                 fill
                 className="object-contain dark:brightness-0 dark:invert"
                 priority
