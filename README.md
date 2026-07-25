@@ -26,43 +26,43 @@
 > 🚧 **Work in Progress:** Cartova is currently under heavy development. The APIs, architecture, and features are subject to change. It is **NOT** ready for production use yet. Please stay tuned for our first stable release!
 
 ## About
+This repository contains the primary marketing and landing site for the Cartova ecosystem, designed to introduce users and merchants to our platform.
 
-This is a [Next.js](https://nextjs.org) project that serves as the marketing site for Cartova, bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+## Software Architecture
+
+### Core Technologies
+- **Next.js (App Router):** High-speed static generation for marketing pages.
+- **TypeScript:** Type-safe component development.
+
+### Directory Structure
+Designed for localization and high-conversion landing page mechanics:
+- `src/app/`: Next.js routing handling the marketing funnel.
+- `src/i18n/`: Internationalization layer, separating content dictionaries from UI logic to support global campaigns.
+- `src/components/`: Modular marketing components (Hero sections, Feature lists, Testimonials, CTA blocks).
+- `src/lib/` & `src/hooks/`: Utility functions and custom hooks for handling client-side animations, analytics, and interactivity.
+- `src/providers/`: Context wrappers (e.g., theme providers, locale contexts).
+
+### Localization Flow
+Content is driven by the `src/i18n/` dictionaries, allowing the `src/app/` router to dynamically generate localized static pages without runtime overhead.
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+- Node.js
+- `pnpm`
 
+### Installation & Execution
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+# 1. Clone the repository
+git clone https://github.com/cartova-app/landing.git
+cd landing
+
+# 2. Install dependencies
+pnpm install
+
+# 3. Start the development server
 pnpm dev
-# or
-bun dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
 ## License
 
